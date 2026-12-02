@@ -76,7 +76,9 @@ class ChatFlowStep(BaseFlowStep):
                     "the message key variable."
                 )
 
-    def generate(self, inputs: dict[str, Any]) -> tuple[Any, Any, Any]:
+    def generate(
+        self, inputs: dict[str, Any]
+    ) -> tuple[str, dict[str, Any], dict[str, Any]]:
         if self.message_prompt_template:
             message = self.message_prompt_template.get_prompt(**inputs)
         else:
